@@ -15,7 +15,7 @@ import type { InferGetStaticPropsType, PageKind, SeriesWithToC } from '../types'
 import type { YouTubePost } from '../utils/youtube';
 import type { GetStaticPropsContext } from 'next';
 
-export const getStaticProps = async ({}: GetStaticPropsContext) => {
+export const getStaticProps = async ({ }: GetStaticPropsContext) => {
   const { posts: allPosts, page, postsCount } = await getMarkdownPostsFor({ page: 1 });
 
   if (allPosts.length === 0) {
@@ -41,7 +41,7 @@ export const getStaticProps = async ({}: GetStaticPropsContext) => {
   }));
 
   return {
-    revalidate: 60 * 15,
+    revalidate: 60 * 60 * 24,
     props: {
       posts,
       // // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- necessary

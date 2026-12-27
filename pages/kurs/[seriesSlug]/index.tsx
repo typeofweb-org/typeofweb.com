@@ -54,16 +54,16 @@ export const getStaticProps = async ({ params }: GetStaticPropsContext) => {
   const seriesLinks: SeriesWithToC | null =
     series && links
       ? {
-          links,
-          name: series.name,
-          slug: series.slug,
-          currentIndex: -1,
-          count: links.length,
-        }
+        links,
+        name: series.name,
+        slug: series.slug,
+        currentIndex: -1,
+        count: links.length,
+      }
       : null;
 
   return {
-    revalidate: 60 * 15,
+    revalidate: 60 * 60 * 24,
     props: { posts, page, postsCount, permalink: seriesSlug, pageKind: 'series' as const, seriesLinks },
   };
 };
