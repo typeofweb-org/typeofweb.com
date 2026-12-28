@@ -65,9 +65,11 @@ config.images = {
     'res.cloudinary.com',
     'i.ytimg.com',
   ],
-  deviceSizes: [320, 768, 1024, 1280, 1536],
-  imageSizes: [640, 1280, 1536],
-  formats: ['image/avif', 'image/webp'],
+  // Every width × format is a separate billed transformation on Vercel, so keep both lists short.
+  deviceSizes: [640, 768, 1024, 1536],
+  imageSizes: [640],
+  formats: ['image/webp'],
+  minimumCacheTTL: 60 * 60 * 24 * 31,
 };
 
 config.experimental = config.experimental || {};
